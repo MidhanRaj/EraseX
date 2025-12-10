@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Disk Wipe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1><i class="fas fa-shield-alt"></i> EraseXpertz</h1>
+
+        <!-- File Selection Panel -->
+        <div class="card">
+            <div class="flex-row space-between">
+                <div class="flex-row space-between" style="align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 5px; flex-grow: 1; margin-right: 10px;">
+                        <select id="drive-select"
+                            style="padding: 10px; border: 1px solid #444; background: #222; color: #fff; flex-grow: 1; border-radius: 4px;">
+                            <option value="">Loading drives...</option>
+                        </select>
+                        <button class="btn-sm" onclick="refreshDrives()" title="Refresh Drives"
+                            style="padding: 10px;"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+
+                    <div style="display: flex; gap: 5px;">
+                        <button onclick="loadFiles()"><i class="fas fa-search"></i> Load Files</button>
+                        <button onclick="selectAll()"><i class="fas fa-check-double"></i> All</button>
+                        <button class="btn-danger" onclick="wipeSelectedDrive()" style="background-color: #8B0000;"
+                            title="Wipe everything on this drive"><i class="fas fa-hdd"></i> Wipe Drive</button>
+                    </div>
+                </div>
+
+                <div id="file-list" style="margin-top: 15px;"></div>
+
+                <div class="flex-row space-between" style="margin-top: 15px; align-items: flex-end;">
+                    <div style="flex-grow: 1;">
+                        <label for="algo" style="color: var(--text-muted); font-size: 0.9rem;">Wiping
+                            Algorithm</label><br>
+                        <select id="algo" style="width: 100%; margin-top: 5px;">
+                            <option value="random">Random Overwrite (Standard)</option>
+                            <option value="zero">Zero Fill (Fast)</option>
+                            <option value="dod">DoD 5220.22-M (High Security)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 10px; margin-left: 15px;">
+                        <input type="checkbox" id="verify">
+                        <label for="verify">Verify Wipe</label>
+                    </div>
+
+                    <button class="btn-primary" onclick="startWipe()"><i class="fas fa-eraser"></i> Wipe
+                        Selected</button>
+                </div>
+            </div>
+
+            <!-- Status Console -->
+            <div class="card" style="padding: 10px;">
+                <p id="status">System Ready...</p>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="card danger-zone">
+                <h3 style="margin-top:0; color:var(--danger);"><i class="fas fa-exclamation-triangle"></i> EMERGENCY
+                    WIPE
+                </h3>
+                <p style="color: var(--text-muted); margin-bottom: 10px;">Type <b>CONFIRM</b> to securely erase ALL
+                    connected drives (including OS).</p>
+                <div class="flex-row">
+                    <input type="text" id="confirm-text" placeholder="Type CONFIRM">
+                    <button class="btn-danger" onclick="wipeFullOS()"><i class="fas fa-radiation"></i> NUKE
+                        SYSTEM</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hex Inspection Modal -->
+        <div id="hex-modal"
+            style="display:none; position:fixed; z-index:100; left:0; top:0; width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.8);">
+            <div
+                style="background-color:#222; margin:5% auto; padding:20px; border:1px solid #888; width:80%; max-width:900px; border-radius:8px; color:#ddd;">
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #444; padding-bottom:10px;">
+                    <h2 style="margin:0;">Data Inspector</h2>
+                    <button onclick="closeHexModal()"
+                        style="background:transparent; border:none; color:#ddd; font-size:24px; cursor:pointer;">&times;</button>
+                </div>
+                <div id="hex-content" style="margin-top:15px;">
+                    <!-- Content injected by JS -->
+                </div>
+                <div style="text-align:right; margin-top:20px;">
+                    <button onclick="closeHexModal()" class="btn-primary">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FontAwesome for Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="script.js"></script>
+</body>
+
+</html>
